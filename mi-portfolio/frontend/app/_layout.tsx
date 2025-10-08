@@ -1,6 +1,11 @@
 import { Stack } from 'expo-router';
-import 'react-native-reanimated'; // Importante para las animaciones
+import 'react-native-reanimated';
+import { AuthProvider } from '../context/AuthContext.jsx';
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <AuthProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </AuthProvider>
+  );
 }
